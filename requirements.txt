@@ -1,0 +1,6 @@
+qrcode[pil]>=7.4.2
+paramiko>=3.4.0
+python-escpos>=3.0a6
+python-dotenv>=1.0.1
+pywin32>=306; sys_platform == 'win32'
+flask>=3.0.0
