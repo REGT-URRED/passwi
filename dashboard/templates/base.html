@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Rotator - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-bold text-gray-800">WiFi Rotator</span>
+                <span id="status-badge" class="px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-800">Activo</span>
+            </div>
+            <div class="flex gap-4 text-sm">
+                <a href="/" class="text-gray-600 hover:text-gray-900 font-medium">Inicio</a>
+                <a href="/config" class="text-gray-600 hover:text-gray-900 font-medium">Configuracion</a>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="text-center text-xs text-gray-400 py-4">WiFi Rotator v1.0 &middot; localhost:8888</footer>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

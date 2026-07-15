@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="bg-white rounded-lg shadow-sm border p-6">
+    <h1 class="text-xl font-bold text-gray-800 mb-6">Configuracion</h1>
+    <form id="config-form" class="space-y-6">
+
+        <div>
+            <h2 class="text-sm font-semibold text-gray-700 uppercase mb-3">Router</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="block text-xs text-gray-500 mb-1">Tipo</label>
+                    <select name="router.type" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        <option value="mock">Mock</option>
+                        <option value="openwrt">OpenWrt</option>
+                        <option value="mikrotik">MikroTik</option>
+                    </select></div>
+                <div><label class="block text-xs text-gray-500 mb-1">SSID</label>
+                    <input name="router.ssid" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+                <div><label class="block text-xs text-gray-500 mb-1">IP Router</label>
+                    <input name="router.ip" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+                <div><label class="block text-xs text-gray-500 mb-1">Puerto SSH</label>
+                    <input name="router.ssh_port" type="number" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-sm font-semibold text-gray-700 uppercase mb-3">Impresora</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="block text-xs text-gray-500 mb-1">Conexion</label>
+                    <select name="printer.connection" id="conn-type" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        <option value="none">Ninguna (Simulacion)</option>
+                        <option value="usb">USB</option>
+                        <option value="network">Red</option>
+                        <option value="serial">Serial</option>
+                        <option value="windows">Windows Driver</option>
+                    </select></div>
+                <div><label class="block text-xs text-gray-500 mb-1">Horas validez</label>
+                    <input name="printer.voucher_valid_hours" type="number" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            </div>
+            <div id="conn-usb" class="conn-detail hidden grid grid-cols-2 gap-4 mt-3">
+                <div><label class="block text-xs text-gray-500 mb-1">VID</label>
+                    <input name="printer.usb_vendor_id" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+                <div><label class="block text-xs text-gray-500 mb-1">PID</label>
+                    <input name="printer.usb_product_id" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            </div>
+            <div id="conn-network" class="conn-detail hidden grid grid-cols-2 gap-4 mt-3">
+                <div><label class="block text-xs text-gray-500 mb-1">Host</label>
+                    <input name="printer.network_host" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+                <div><label class="block text-xs text-gray-500 mb-1">Puerto</label>
+                    <input name="printer.network_port" type="number" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            </div>
+            <div id="conn-serial" class="conn-detail hidden mt-3">
+                <div><label class="block text-xs text-gray-500 mb-1">Puerto COM</label>
+                    <input name="printer.serial_port" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            </div>
+            <div id="conn-windows" class="conn-detail hidden mt-3">
+                <div><label class="block text-xs text-gray-500 mb-1">Nombre Driver</label>
+                    <input name="printer.windows_name" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+            </div>
+            <div class="mt-4">
+                <label class="block text-xs text-gray-500 mb-1">Footer del baucher</label>
+                <textarea name="printer.footer_text" rows="3" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+                <input name="printer.show_psk_on_voucher" type="checkbox" class="rounded">
+                <label class="text-sm text-gray-600">Mostrar contrasena en texto en el baucher</label>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-sm font-semibold text-gray-700 uppercase mb-3">Rotacion</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="block text-xs text-gray-500 mb-1">Largo contrasena</label>
+                    <input name="rotation.psk_length" type="number" class="w-full border rounded-lg px-3 py-2 text-sm"></div>
+                <div class="flex items-center gap-2 pt-6">
+                    <input name="rotation.use_readable_words" type="checkbox" class="rounded">
+                    <label class="text-sm text-gray-600">Usar palabras legibles</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-3 pt-4 border-t">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">Guardar</button>
+            <button type="button" onclick="loadConfig()" class="border border-gray-300 text-gray-700 px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition">Cancelar</button>
+        </div>
+    </form>
+    <div id="config-msg" class="mt-3 text-sm hidden"></div>
+</div>
+{% endblock %}

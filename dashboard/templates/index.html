@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6" id="status-cards">
+    <div class="bg-white rounded-lg shadow-sm border p-4">
+        <div class="text-xs text-gray-500 uppercase font-semibold mb-1">Ultima Rotacion</div>
+        <div class="text-lg font-bold text-gray-800" id="last-rotation-date">--</div>
+        <div class="text-sm text-gray-500" id="last-rotation-ts">--</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm border p-4">
+        <div class="text-xs text-gray-500 uppercase font-semibold mb-1">Red WiFi</div>
+        <div class="text-lg font-bold text-gray-800" id="network-ssid">--</div>
+        <div class="text-sm text-gray-500" id="network-detail">--</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm border p-4">
+        <div class="text-xs text-gray-500 uppercase font-semibold mb-1">Impresora</div>
+        <div class="text-lg font-bold text-gray-800" id="printer-type">--</div>
+        <div class="text-sm text-gray-500" id="printer-detail">--</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm border p-4">
+        <div class="text-xs text-gray-500 uppercase font-semibold mb-1">Proxima Rotacion</div>
+        <div class="text-lg font-bold text-gray-800" id="next-rotation-date">--</div>
+        <div class="text-sm text-gray-500" id="next-rotation-in">--</div>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm border p-4 mb-6">
+    <div class="flex flex-wrap gap-3">
+        <button onclick="confirmAction('rotate')" class="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">Rotar Ahora</button>
+        <button onclick="confirmAction('test-print')" class="bg-gray-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-700 transition">Imprimir Prueba</button>
+        <button onclick="window.location='/config'" class="border border-gray-300 text-gray-700 px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition">Configuracion</button>
+        <button onclick="showQR()" class="border border-gray-300 text-gray-700 px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition">Ver QR</button>
+    </div>
+</div>
+
+<div id="task-status" class="hidden mb-4"></div>
+
+<div class="bg-white rounded-lg shadow-sm border">
+    <div class="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
+        <h2 class="text-sm font-semibold text-gray-700">Log de Eventos</h2>
+        <button onclick="loadLog()" class="text-xs text-blue-600 hover:underline">Actualizar</button>
+    </div>
+    <div id="log-container" class="p-4 max-h-96 overflow-y-auto font-mono text-xs space-y-1">
+        <div class="text-gray-400">Cargando...</div>
+    </div>
+</div>
+
+<div id="qr-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center">
+    <div class="bg-white rounded-xl p-6 max-w-sm w-full mx-4">
+        <h3 class="text-lg font-bold mb-3">Codigo QR WiFi</h3>
+        <img id="qr-image" src="/qr-image" class="w-64 h-64 mx-auto mb-3 border rounded" alt="QR">
+        <div id="qr-info" class="text-sm text-gray-600 text-center mb-4"></div>
+        <button onclick="closeQR()" class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300 transition">Cerrar</button>
+    </div>
+</div>
+
+<div id="confirm-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center">
+    <div class="bg-white rounded-xl p-6 max-w-sm w-full mx-4">
+        <h3 class="text-lg font-bold mb-2" id="confirm-title">Confirmar</h3>
+        <p class="text-sm text-gray-600 mb-4" id="confirm-msg">Esta seguro?</p>
+        <div class="flex gap-3">
+            <button id="confirm-yes" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Si</button>
+            <button onclick="closeConfirm()" class="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300 transition">Cancelar</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
