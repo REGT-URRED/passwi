@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Entorno y configuraciones locales
+.env
+state.json
+
+# Archivos generados dinamicamente
+qr/wifi_qr_actual.png
+logs/
+backups/
+*.egg-info/
+.venv/
+venv/
